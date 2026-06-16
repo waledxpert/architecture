@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <filter id="house-glow" x="-45%" y="-55%" width="190%" height="210%">
+      <feGaussianBlur stdDeviation="31" result="wide-blur"/>
+      <feFlood flood-color="#ffffff" flood-opacity="0.82" result="wide-color"/>
+      <feComposite in="wide-color" in2="wide-blur" operator="in" result="wide-glow"/>
+
+      <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="near-blur"/>
+      <feFlood flood-color="#ffffff" flood-opacity="0.88" result="near-color"/>
+      <feComposite in="near-color" in2="near-blur" operator="in" result="near-glow"/>
+
+      <feMerge>
+        <feMergeNode in="wide-glow"/>
+        <feMergeNode in="near-glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="fine-edge" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="0" stdDeviation="0.7" flood-color="#8a8a8a" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#house-glow)">
+    <g filter="url(#fine-edge)" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+      <path d="
+        M 242 710
+        H 343
+        V 495
+        H 280
+        L 512 328
+        L 603 396
+        V 348
+        H 679
+        V 447
+        L 744 494
+        H 681
+        V 710
+        H 781
+      "/>
+    </g>
+
+    <path
+      d="
+        M 459 711
+        V 574
+        A 53 53 0 0 1 565 574
+        V 711
+        Z
+      "
+      fill="#ffffff"
+      stroke="#b8b8b8"
+      stroke-width="1"
+      stroke-linejoin="round"
+    />
+  </g>
+</svg>
