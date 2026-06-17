@@ -132,6 +132,7 @@ const teamMembers = [
 ]
 
 const ctaWords = ['shape', 'build', 'carve', 'decorate', 'design']
+const ctaMailHref = 'mailto:studio@nemuca.com?subject=Project%20enquiry'
 
 function moveProjectCursor(event) {
   const bounds = event.currentTarget.getBoundingClientRect()
@@ -242,7 +243,9 @@ function App() {
   const lenisRef = useRef(null)
   const ctaIcon = useRef(null)
   const ctaAnimation = useRef(null)
+  const ctaTap = useRef({ count: 0, timer: null, hideTimer: null })
   const [ctaWordIndex, setCtaWordIndex] = useState(0)
+  const [showIconCredit, setShowIconCredit] = useState(false)
 
   useEffect(() => {
     if (!ctaIcon.current) {
@@ -251,6 +254,7 @@ function App() {
 
     let isMounted = true
     let animation = null
+    const tapState = ctaTap.current
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches
@@ -278,6 +282,8 @@ function App() {
 
     return () => {
       isMounted = false
+      window.clearTimeout(tapState.timer)
+      window.clearTimeout(tapState.hideTimer)
       animation?.destroy()
       ctaAnimation.current = null
     }
@@ -289,6 +295,32 @@ function App() {
 
   const resetCtaHover = () => {
     ctaAnimation.current?.playSegments([200, 230], true)
+  }
+
+  const handleCtaIconClick = (event) => {
+    event.preventDefault()
+    window.clearTimeout(ctaTap.current.timer)
+    window.clearTimeout(ctaTap.current.hideTimer)
+
+    ctaTap.current.count += 1
+
+    if (ctaTap.current.count >= 3) {
+      ctaTap.current.count = 0
+      setShowIconCredit(true)
+      ctaTap.current.hideTimer = window.setTimeout(() => {
+        setShowIconCredit(false)
+      }, 3200)
+      return
+    }
+
+    ctaTap.current.timer = window.setTimeout(() => {
+      const shouldOpenMail = ctaTap.current.count === 1
+      ctaTap.current.count = 0
+
+      if (shouldOpenMail) {
+        window.location.href = ctaMailHref
+      }
+    }, 420)
   }
 
   const scrollToTop = (event) => {
@@ -925,19 +957,22 @@ function App() {
       </section>
 
       <section className="cta-section" aria-label="Start a project">
-        <a
+        <div
           className="cta-link"
-          href="mailto:studio@nemuca.com?subject=Project%20enquiry"
-          aria-label="Email Nemuca Studio"
           onMouseEnter={playCtaHover}
           onMouseLeave={resetCtaHover}
           onFocus={playCtaHover}
           onBlur={resetCtaHover}
         >
-          <span className="cta-icon" aria-hidden="true">
+          <a
+            className={`cta-icon ${showIconCredit ? 'is-credit-visible' : ''}`}
+            href={ctaMailHref}
+            onClick={handleCtaIconClick}
+            aria-label="Email Nemuca Studio"
+          >
             <span className="cta-lottie" ref={ctaIcon} />
-          </span>
-          <span className="cta-copy">
+          </a>
+          <a className="cta-copy" href={ctaMailHref}>
             <span className="cta-copy-line">
               Let&apos;s
               {' '}
@@ -948,8 +983,13 @@ function App() {
               </span>
             </span>
             <span>spaces together</span>
+          </a>
+          <span className={`lordicon-credit ${showIconCredit ? 'is-visible' : ''}`}>
+            <a href="https://lordicon.com/" target="_blank" rel="noreferrer">
+              Icons by Lordicon.com
+            </a>
           </span>
-        </a>
+        </div>
       </section>
 
       <footer className="studio-footer">

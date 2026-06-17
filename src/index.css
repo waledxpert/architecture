@@ -870,6 +870,7 @@ h2 {
 }
 
 .cta-link {
+  position: relative;
   display: inline-grid;
   justify-items: center;
   gap: clamp(1.5rem, 3vh, 2.6rem);
@@ -922,6 +923,40 @@ h2 {
   font-weight: 400;
   letter-spacing: -0.075em;
   line-height: 0.88;
+  text-decoration: none;
+}
+
+.lordicon-credit {
+  position: absolute;
+  top: clamp(6.9rem, 10vw, 10.4rem);
+  left: 50%;
+  z-index: 5;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid rgba(18, 18, 18, 0.14);
+  border-radius: 999px;
+  background: rgba(245, 245, 245, 0.92);
+  box-shadow: 0 0.9rem 2.2rem rgba(18, 18, 18, 0.08);
+  font-family: "Nohemi", sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -0.35rem);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+  white-space: nowrap;
+}
+
+.lordicon-credit.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.lordicon-credit a {
+  color: var(--black);
+  text-decoration: none;
 }
 
 .cta-copy-line {
